@@ -9,5 +9,15 @@ resource "azurerm_synapse_sql_pool_workload_classifier" "synapse_sql_pool_worklo
   importance        = each.value.importance
   label             = each.value.label
   start_time        = each.value.start_time
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
